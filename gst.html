@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GST Information | Smart Welfare Finder</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f0f7ff, #c2e9fb);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #4caf50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .top-bar input {
+      width: 300px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .top-bar button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #4caf50;
+      color: white;
+      font-weight: 600;
+    }
+
+    .top-bar button:hover {
+      background: #43a047;
+    }
+
+    .content {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .law-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .law-card h3 {
+      color: #4caf50;
+    }
+
+    .law-card p {
+      color: #333;
+      line-height: 1.6;
+    }
+
+    footer {
+      background: #4caf50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Goods and Services Tax (GST)
+    <a href="profile.html" style="
+  background: white;
+  color: #0078d7;
+  padding: 8px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+">🏠 Dashboard</a>
+
+  </header>
+
+  <div class="top-bar">
+    <input type="text" id="searchBar" placeholder="Search within GST laws..." />
+    <button id="searchBtn">🔍 Search</button>
+    <button id="voiceAssistantBtn">🎙 Voice</button>
+  </div>
+
+  <div class="content">
+    <div class="law-card">
+      <h3>What is GST?</h3>
+      <p>
+        Goods and Services Tax (GST) is a single indirect tax system introduced in India on July 1, 2017. 
+        It replaced multiple taxes like VAT, Service Tax, and Excise Duty, creating a unified market across the country.
+      </p>
+    </div>
+
+    <div class="law-card">
+      <h3>Types of GST</h3>
+      <p>
+        GST is divided into three types:  
+        <b>CGST</b> (Central GST) – Collected by the Central Government. <br>
+        <b>SGST</b> (State GST) – Collected by the State Government. <br>
+        <b>IGST</b> (Integrated GST) – Collected on inter-state transactions and imports.
+      </p>
+    </div>
+
+    <div class="law-card">
+      <h3>Benefits of GST</h3>
+      <p>
+        ✅ Simplifies the tax structure by merging several taxes into one.  
+        ✅ Reduces the cascading effect of taxes.  
+        ✅ Promotes ease of doing business.  
+        ✅ Encourages transparency and compliance.
+      </p>
+    </div>
+
+    <div class="law-card">
+      <h3>Who Needs to Register for GST?</h3>
+      <p>
+        Businesses with a turnover exceeding ₹40 lakhs (₹20 lakhs for services) must register for GST.  
+        For North-Eastern and hill states, the threshold is ₹10 lakhs.
+      </p>
+    </div>
+
+    <div class="law-card">
+      <h3>GST Filing Process</h3>
+      <p>
+        Registered taxpayers must file monthly or quarterly GST returns through the GST portal.  
+        The main returns include GSTR-1 (Sales), GSTR-3B (Summary), and GSTR-9 (Annual Return).
+      </p>
+    </div>
+
+    <div class="law-card">
+      <h3>Penalties for Non-Compliance</h3>
+      <p>
+        Failing to file returns or pay GST on time attracts penalties and interest.  
+        For example, a delay in filing returns can lead to a fine of ₹100 per day per act.
+      </p>
+    </div>
+  </div>
+
+  <footer>© 2025 Smart Welfare Finder | All Rights Reserved</footer>
+  if (voiceButton) {
+    // Voice search
+    voiceButton.addEventListener("click", function() {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = "en-IN";
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const voiceText = event.results[0][0].transcript.toLowerCase();
+        if (searchBar) {
+          searchBar.value = voiceText;
+          searchBar.dispatchEvent(new Event("input"));
+        }
+      };
+
+      recognition.onerror = function() {
+        alert("🎙️ Voice not detected. Please try again!");
+      };
+    });
+  }
+});
+<div id="voiceContainer"></div>
+
+<script>
+  fetch("voicebar.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("voiceContainer").innerHTML = data;
+      initVoiceAssistant(); // ✅ this line starts the mic logic
+    })
+    .catch(err => console.error("Voicebar load error:", err));
+</script>
+<div style="position: fixed; bottom: 20px; right: 20px; display: flex; gap: 10px; z-index:9999;">
+  <button id="micBtn" aria-label="Voice" style="background:#0078d7;color:white;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;">🎙️</button>
+  <button id="searchBtn" aria-label="Search" style="background:#0078d7;color:white;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;">🔍</button>
+</div>
+  <script src="voice_assistant.js"></script>
+</body>
+</html>

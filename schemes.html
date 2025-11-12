@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Recommended Schemes</title>
+  <a href="profile.html" style="
+    background: white;
+    color: #0078d7;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  ">🏠 Dashboard</a>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #89f7fe, #66a6ff);
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      background: white;
+      margin: 60px auto;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0078D7;
+    }
+
+    .scheme {
+      background: #f3f9ff;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+    .scheme h3 {
+      color: #2b6cb0;
+      margin-bottom: 5px;
+    }
+
+    button {
+      display: block;
+      margin: 20px auto;
+      background-color: #e74c3c;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🎯 Recommended Schemes for You</h2>
+    <div id="schemesList"></div>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div id="voiceContainer"></div>
+
+  <script>
+    // 🔹 Fetch and display schemes
+    const userData = JSON.parse(localStorage.getItem("userData"));
+    const schemesList = document.getElementById("schemesList");
+
+    if (!userData) {
+      schemesList.innerHTML = "<p>Please complete your profile first.</p>";
+    } else {
+      let schemes = [];
+
+      // Case-insensitive matching for user data
+      if (userData.occupation?.toLowerCase() === "student") {
+        schemes.push({
+          name: "National Scholarship Portal",
+          desc: "Central scholarships for students based on merit and income."
+        });
+      }
+
+      if (userData.gender?.toLowerCase() === "female") {
+        schemes.push({
+          name: "Beti Bachao Beti Padhao",
+          desc: "Government scheme promoting girl child education and welfare."
+        });
+      }
+
+      if (userData.income?.toLowerCase().includes("below ₹1 lakh")) {
+        schemes.push({
+          name: "PM-KISAN",
+          desc: "Financial assistance for low-income farmers and families."
+        });
+      }
+
+      if (Number(userData.age) >= 60) {
+        schemes.push({
+          name: "National Pension Scheme (NPS)",
+          desc: "Retirement plan for senior citizens with government benefits."
+        });
+      }
+
+      if (schemes.length === 0) {
+        schemesList.innerHTML = "<p>No specific schemes found for your profile.</p>";
+      } else {
+        schemesList.innerHTML = schemes.map(s =>
+          `<div class='scheme'><h3>${s.name}</h3><p>${s.desc}</p></div>`
+        ).join('');
+      }
+    }
+
+    // 🔹 Logout
+    function logout() {
+      alert("Logged out!");
+      window.location.href = "index.html";
+    }
+
+    // 🔹 Load voice bar after page load
+    window.addEventListener("load", () => {
+      fetch("voicebar.html")
+        .then(res => res.text())
+        .then(data => {
+          document.getElementById("voiceContainer").innerHTML = data;
+          if (typeof initVoiceAssistant === "function") {
+            initVoiceAssistant();
+          }
+        })
+        .catch(err => console.error("Error loading voice bar:", err));
+    });
+  </script>
+  <div id="voiceContainer"></div>
+
+<script>
+  fetch("voicebar.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("voiceContainer").innerHTML = data;
+      initVoiceAssistant(); // ✅ this line starts the mic logic
+    })
+    .catch(err => console.error("Voicebar load error:", err));
+</script>
+<div style="position: fixed; bottom: 20px; right: 20px; display: flex; gap: 10px; z-index:9999;">
+  <button id="micBtn" aria-label="Voice" style="background:#0078d7;color:white;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;">🎙️</button>
+  <button id="searchBtn" aria-label="Search" style="background:#0078d7;color:white;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;">🔍</button>
+</div>
+  <script src="voice_assistant.js"></script>
+</body>
+</html>

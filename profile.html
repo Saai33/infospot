@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Profile - Know Your Rights</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 10px 0 5px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #43a047;
+    }
+
+    .logout-btn {
+      background-color: #e53935;
+    }
+
+    .logout-btn:hover {
+      background-color: #c62828;
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+.dashboard {
+  text-align: center;
+  margin-top: 40px;
+}
+.dashboard h2 {
+  color: #0078d7;
+  margin-bottom: 20px;
+}
+.dashboard .btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 25px;
+  background: #0078d7;
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.dashboard .btn:hover {
+  background: #005fa3;
+}
+</style>
+
+</head>
+<body>
+  <div class="profile-box">
+    <h2>     Info Spot
+        👤 Complete Your Profile</h2>
+
+    <label for="age">Age</label>
+    <input type="number" id="age" placeholder="Enter your age">
+
+    <label for="gender">Gender</label>
+    <select id="gender">
+      <option value="">Select gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label for="income">Income Range</label>
+    <select id="income">
+      <option value="">Select range</option>
+      <option value="Below 1 Lakh">Below ₹1 Lakh</option>
+      <option value="1-5 Lakh">₹1–5 Lakh</option>
+      <option value="5-10 Lakh">₹5–10 Lakh</option>
+      <option value="Above 10 Lakh">Above ₹10 Lakh</option>
+    </select>
+
+    <label for="occupation">Occupation</label>
+    <select id="occupation">
+      <option value="">Select occupation</option>
+      <option value="student">Student</option>
+      <option value="farmer">Farmer</option>
+      <option value="employee">Employee</option>
+      <option value="retired">Retired</option>
+      <option value="unemployed">Unemployed</option>
+    </select>
+
+    <label for="district">District</label>
+    <input type="text" id="district" placeholder="Enter your district">
+
+    <button onclick="saveProfile()">Save Profile</button>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+
+    <div class="footer">
+      <p>Powered by Info Spot 💡</p>
+    </div>
+  </div>
+
+  <script>
+    function saveProfile() {
+      const age = document.getElementById("age").value;
+      const gender = document.getElementById("gender").value;
+      const income = document.getElementById("income").value;
+      const occupation = document.getElementById("occupation").value;
+      const district = document.getElementById("district").value;
+
+      if (!age || !gender || !income || !occupation || !district) {
+        alert("⚠️ Please fill all the details!");
+        return;
+      }
+
+      const userData = { age, gender, income, occupation, district };
+      localStorage.setItem("userData", JSON.stringify(userData));
+
+      alert("✅ Profile saved successfully!");
+      window.location.href = "schemes.html";
+    }
+
+    function logout() {
+      localStorage.clear();
+      alert("👋 Logged out successfully!");
+      window.location.href = "index.html";
+    }
+    function logout() {
+        alert("You have been signed out!");
+        window.location.href = "index.html"; 
+    }
+  </script>
+  <div style="display:flex; justify-content:flex-end; padding:10px 20px; background-color:#fff;">
+  <button onclick="logout()" 
+    style="background-color:#e74c3c; 
+           color:white; 
+           padding:8px 16px; 
+           border:none; 
+           border-radius:6px; 
+           cursor:pointer;">
+    Logout
+  </button>
+  </div>
+  <div class="dashboard">
+  <h2>Explore Info Spot</h2>
+  <a href="schemes.html" class="btn">🎯 Personalized Schemes</a>
+  <a href="legal.html" class="btn">⚖️ Legal Rights & Laws</a>
+  <a href="gst.html" class="btn">💰 GST & Financial Guides</a>
+  <a href="chatbot.html" class="btn">💬 Chatbot</a>
+
+</div>
+<div style="position: fixed; bottom: 20px; right: 20px; display: flex; gap: 10px; z-index:9999;">
+  <button id="micBtn" aria-label="Voice" style="background:#0078d7;color:white;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;">🎙️</button>
+  <button id="searchBtn" aria-label="Search" style="background:#0078d7;color:white;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;">🔍</button>
+</div>
+<script src="voice_assistant.js"></script>
+
+</body>
+</html>

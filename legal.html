@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Legal Rights & Laws Library</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f7fa;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #0078d7;
+      color: white;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 22px;
+      margin: 0;
+    }
+    header a {
+      background: white;
+      color: #0078d7;
+      padding: 8px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    header a:hover {
+      background: #e6f0ff;
+    }
+    .container {
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .law-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .law-card:hover {
+      transform: scale(1.02);
+    }
+    h2 {
+      color: #0078d7;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚖️ Legal Rights & Laws Library</h1>
+    <a href="profile.html" style="
+  background: white;
+  color: #0078d7;
+  padding: 8px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+">🏠 Dashboard</a>
+
+    <a href="index.html">🏠 Back to Login</a>
+  </header>
+
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+  <input 
+    type="text" 
+    id="searchBar" 
+    placeholder="🔍 Search for laws or rights..." 
+    style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ccc;"
+  >
+  <button 
+    id="voiceButton" 
+    style="margin-left: 10px; padding: 10px 15px; border: none; border-radius: 8px; background: #0078d7; color: white; cursor: pointer;">
+    🎤
+  </button>
+</div>
+
+    <div class="law-card">
+      <h2>Right to Information Act, 2005</h2>
+      <p>This law empowers citizens to request information from any public authority, ensuring transparency and accountability in governance.</p>
+    </div>
+
+    <div class="law-card">
+      <h2>Consumer Protection Act, 2019</h2>
+      <p>Protects consumer rights and provides mechanisms for resolving disputes efficiently and fairly.</p>
+    </div>
+
+    <div class="law-card">
+      <h2>IT Act, 2000 (Cyber Law)</h2>
+      <p>Provides legal recognition to electronic transactions and safeguards users against cybercrime and data breaches.</p>
+    </div>
+
+    <div class="law-card">
+      <h2>Women’s Protection Laws</h2>
+      <p>Includes acts such as the Domestic Violence Act, 2005 and the Sexual Harassment of Women at Workplace Act, 2013 ensuring safety and dignity for women.</p>
+    </div>
+
+    <div class="law-card">
+      <h2>Patient Rights Charter (India)</h2>
+      <p>Outlines 17 key rights every patient has while receiving medical care, including informed consent, privacy, and access to medical records.</p>
+    </div>
+  </div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const searchBar = document.getElementById("searchBar");
+  const lawCards = document.querySelectorAll(".law-card");
+  const voiceButton = document.getElementById("voiceButton");
+
+  if (searchBar && lawCards.length > 0) {
+    // Search filter
+    searchBar.addEventListener("input", function() {
+      const query = this.value.toLowerCase();
+      lawCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(query) ? "block" : "none";
+      });
+    });
+  }
+
+  if (voiceButton) {
+    // Voice search
+    voiceButton.addEventListener("click", function() {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = "en-IN";
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const voiceText = event.results[0][0].transcript.toLowerCase();
+        if (searchBar) {
+          searchBar.value = voiceText;
+          searchBar.dispatchEvent(new Event("input"));
+        }
+      };
+
+      recognition.onerror = function() {
+        alert("🎙️ Voice not detected. Please try again!");
+      };
+    });
+  }
+});
+</script>
+<div style="position: fixed; bottom: 20px; right: 20px; display: flex; gap: 10px; z-index:9999;">
+  <button id="micBtn" aria-label="Voice" style="background:#0078d7;color:white;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;">🎙️</button>
+  <button id="searchBtn" aria-label="Search" style="background:#0078d7;color:white;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;">🔍</button>
+</div>
+<script src="voice_assistant.js"></script>
+</body>
+</html>

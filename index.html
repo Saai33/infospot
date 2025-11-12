@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Smart Welfare Finder</title>
+  <style>
+    
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      text-align: center;
+    }
+    input {
+      width: 85%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 90%;
+      padding: 10px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #43a047;
+    }
+    .tab {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 15px;
+    }
+    .tab button {
+      background: none;
+      border: none;
+      color: #555;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .tab button.active {
+      color: #4caf50;
+      text-decoration: underline;
+    }
+    .hidden {
+      display: none;
+    }
+    .divider {
+      margin: 20px 0;
+      font-size: 14px;
+      color: #777;
+    }
+    .guest-btn {
+      background: #0078d7;
+    }
+    .guest-btn:hover {
+      background: #0063b1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Info Spot</h2>
+
+    <div class="tab">
+      <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+      <button id="signupTab" onclick="showSignup()">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <input type="text" id="loginUsername" placeholder="Username" />
+      <input type="password" id="loginPassword" placeholder="Password" />
+      <button onclick="login()">Login</button>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" class="hidden">
+      <input type="text" id="signupUsername" placeholder="Create Username" />
+      <input type="password" id="signupPassword" placeholder="Create Password" />
+      <button onclick="signup()">Sign Up</button>
+    </div>
+
+    <div class="divider">──────── or ────────</div>
+
+    <button class="guest-btn" onclick="window.location.href='legal.html'">⚖️ Continue to Legal Rights & Laws Library</button>
+  </div>
+
+  <script>
+    function showLogin() {
+      document.getElementById("loginForm").classList.remove("hidden");
+      document.getElementById("signupForm").classList.add("hidden");
+      document.getElementById("loginTab").classList.add("active");
+      document.getElementById("signupTab").classList.remove("active");
+    }
+
+    function showSignup() {
+      document.getElementById("signupForm").classList.remove("hidden");
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("signupTab").classList.add("active");
+      document.getElementById("loginTab").classList.remove("active");
+    }
+
+    function signup() {
+      const username = document.getElementById("signupUsername").value;
+      const password = document.getElementById("signupPassword").value;
+
+      if (!username || !password) {
+        alert("Please fill in all fields!");
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      if (users.some(u => u.username === username)) {
+        alert("Username already exists! Try another.");
+        return;
+      }
+
+      users.push({ username, password });
+      localStorage.setItem("users", JSON.stringify(users));
+      alert("✅ Registration successful! Please login now.");
+      showLogin();
+    }
+
+    function login() {
+      const username = document.getElementById("loginUsername").value;
+      const password = document.getElementById("loginPassword").value;
+
+      if (username === "admin" && password === "1234") {
+        alert("Admin login successful!");
+        window.location.href = "profile.html";
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const found = users.find(u => u.username === username && u.password === password);
+
+      if (found) {
+        alert("Login successful!");
+        window.location.href = "profile.html";
+      } else {
+        alert("Invalid username or password!");
+      }
+    }
+  </script>
+  <a href="chatbot.html" class="btn">   💬 Chat with assistant</a>
+<!-- ===== Voice bar (paste on every page, before </body>) ===== -->
+<div style="position: fixed; bottom: 20px; right: 20px; display: flex; gap: 10px; z-index:9999;">
+  <button id="micBtn" aria-label="Voice" style="background:#0078d7;color:white;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;">🎙️</button>
+  <button id="searchBtn" aria-label="Search" style="background:#0078d7;color:white;border:none;padding:10px 15px;border-radius:50%;cursor:pointer;">🔍</button>
+</div>
+
+<!-- voice assistant script (same file name in project folder) -->
+<script src="voice_assistant.js"></script>
+<!-- ===== end voice bar & script ===== -->
+
+</body>
+</html>
